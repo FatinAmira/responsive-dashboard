@@ -331,4 +331,27 @@ $(document).ready(function() {
             localStorage.setItem('shortcutsShown', 'true');
         }, 3000);
     }
+
+    //test hamburger
+   document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault(); // elak default lompat kasar
+            
+            // target section ikut href
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+
+            if (target) {
+            // kalau guna custom sidebar -> hide balik
+            document.querySelector('.sidebar').classList.remove('show');
+
+            // scroll smooth
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            }
+        });
+    });
+
 });

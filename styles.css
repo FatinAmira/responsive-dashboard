@@ -3,6 +3,10 @@
 
 /* ================== GLOBAL ================== */
 /* Global Styles */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f8f9fc;
@@ -38,6 +42,26 @@ body {
     border-radius: 0.35rem;
     margin: 0.2rem 0.5rem;
     transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+/* Responsive - Mobile & Tablet */
+@media (max-width: 1199px) {
+   .offcanvas-start.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    transform: none; /* force show */
+    background: linear-gradient(180deg, #4e73df 10%, #224abe 100%);
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58,59,69,.15);
+    border: none;
+  }
 }
 
 /* ================== CARDS ================== */
@@ -179,6 +203,18 @@ header {
     box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
 }
 
+/* Toggle button small - sidebar menu */
+header .btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+  line-height: 1;
+  border-radius: 0.25rem;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255,255,255,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
 .display-4 {
     font-weight: 700;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -287,6 +323,41 @@ footer {
 
 /* Medium screens and up */
 @media (min-width: 768px) and (max-width: 1199px) {
+    /* .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        background: rgba(78, 115, 223, 0.95);
+        border-radius: 0;
+        margin: 0;
+        padding: 0.75rem;
+        display: flex;
+        justify-content: space-around;
+        z-index: 1000;
+    }
+
+    .sidebar .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: space-evenly;
+    }
+
+    .sidebar .nav-item {
+        margin: 0.25rem;
+    }
+
+    .sidebar .nav-link {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    } */
+
+    main {
+        margin-top: 70px; /* push content below nav */
+        margin-left: 0 !important; /* override desktop margin */
+    }
     /* Tablet typography */
     body {
         font-size: 1rem;
@@ -327,7 +398,7 @@ footer {
 
 /* Mobile & small screens */
 @media (max-width: 767px) {
-    .sidebar {
+    /* .sidebar {
         position: fixed;
         top: 0;
         left: 0;
@@ -352,7 +423,7 @@ footer {
     .sidebar .nav-link {
         padding: 0.5rem;
         font-size: 0.8rem;
-    }
+    } */
     
     main {
         margin-top: 70px;
